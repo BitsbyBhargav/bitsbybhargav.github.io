@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bhargav Sonawane — Data Analytics &amp; Cloud Operations</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bhargav Sonawane — Data Analytics &amp; Cloud Operations</title>
+
+<!-- ADD THESE NEW LINES HERE -->
+<meta name="description" content="Bhargav Sonawane — Data Analytics & Cloud portfolio. Forecasting, ML, and BI systems built end-to-end.">
+<meta property="og:title" content="Bhargav Sonawane — Data Analytics">
+<meta property="og:description" content="Forecasting, ML, and BI systems built end-to-end.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<!-- END NEW LINES -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+...
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root{
+    --harbor-black:#0c1a20;
+    --harbor-panel:#132530;
+    --harbor-panel-2:#0f2027;
+    --steel-line:#2c424b;
+    --steel-line-soft:#1c2f37;
+    --paper:#edede6;
+    --paper-dim:#93a7ac;
+    --paper-faint:#5f757a;
+    --signal-amber:#e7a33e;
+    --signal-amber-dim:#8a6529;
+    --signal-teal:#4fc1b0;
+    --signal-teal-dim:#2b6b62;
+    --alert-rust:#c1553a;
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--harbor-black); /* Set solid background color to prevent white flash */
+    color:var(--paper);
+    font-family:var(--font-body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--signal-amber); color:var(--harbor-black); }
+
+  button:focus-visible, a:focus-visible{
+    outline:2px solid var(--signal-teal);
+    outline-offset:3px;
+  }
+
+  /* ---------- background texture ---------- */
+  .grid-underlay{
+    position:fixed; inset:0; 
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--steel-line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--steel-line-soft) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity:0.25;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  /* ---------- topbar (sticky) ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 40px;
+    background:linear-gradient(to bottom, rgba(12,26,32,0.95), rgba(12,26,32,0));
+    transition: all 0.4s ease;
+    backdrop-filter: blur(0px);
+  }
+  .topbar.sticky {
+    background: rgba(12, 26, 32, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--steel-line-soft);
+    padding: 14px 40px;
+  }
+  .topbar .brand{
+    font-family:var(--font-mono); font-size:13px; letter-spacing:2px;
+    color:var(--paper); display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--signal-teal);
+    box-shadow:0 0 8px var(--signal-teal);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  nav.mainnav{ display:flex; gap:6px; }
+  nav.mainnav a{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:1.5px;
+    color:var(--paper-dim); padding:8px 16px; border-radius:2px;
+    transition: color .2s ease, background .2s ease;
+    position:relative;
+  }
+  nav.mainnav a:hover{ color:var(--paper); }
+  nav.mainnav a.active{ color:var(--signal-amber); }
+  nav.mainnav a.active::after{
+    content:''; position:absolute; left:16px; right:16px; bottom:2px; height:1px;
+    background:var(--signal-amber);
+  }
+
+  /* ---------- page sections ---------- */
+  main{ 
+    position:relative; 
+    z-index:1;
+  }
+  
+  .scroll-section {
+    scroll-margin-top: 80px;
+    position: relative;
+    background: var(--harbor-black);
+  }
+
+  /* ---------- cover page ---------- */
+  .cover-page {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--steel-line-soft);
+    background: var(--harbor-black);
+  }
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .cover-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, var(--harbor-black) 0%, rgba(12,26,32,0.1) 40%, rgba(12,26,32,0.55) 100%);
+    pointer-events: none;
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    width: 100%;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .cover-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--signal-teal);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cover-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--signal-teal);
+  }
+  .cover-left h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    letter-spacing: -0.01em;
+  }
+  .cover-left h1 .accent {
+    color: var(--signal-amber);
+  }
+  .cover-subtitle {
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: var(--signal-teal);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .cover-desc {
+    font-size: 16px;
+    color: var(--paper-dim);
+    max-width: 560px;
+    margin-bottom: 34px;
+    line-height: 1.6;
+  }
+  .cover-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .avatar-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 380px;
+    max-width: 380px;
+  }
+  .floating-telemetry {
+    position: absolute;
+    background: rgba(19, 37, 48, 0.9);
+    border: 1px solid var(--steel-line);
+    padding: 8px 14px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--paper);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    pointer-events: none;
+    z-index: 3;
+    white-space: nowrap;
+  }
+  .floating-telemetry.item-1 {
+    top: 10%; left: -10%;
+    border-left: 3px solid var(--signal-teal);
+    animation: float-slow 7s ease-in-out infinite alternate;
+  }
+  .floating-telemetry.item-2 {
+    bottom: 20%; right: -5%;
+    border-left: 3px solid var(--signal-amber);
+    animation: float-slow 8s ease-in-out infinite alternate-reverse;
+  }
+  .floating-telemetry.item-3 {
+    bottom: 60%; left: -15%;
+    border-left: 3px solid var(--alert-rust);
+    animation: float-slow 6s ease-in-out infinite alternate 1s;
+  }
+  @keyframes float-slow {
+    0% { transform: translateY(0px) translateX(0px); }
+    100% { transform: translateY(-10px) translateX(5px); }
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 40px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--paper-faint);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-hint .line {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(var(--paper-faint), transparent);
+  }
+
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 14px 26px;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all .2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--signal-amber);
+    color: var(--harbor-black);
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background: #f2b459;
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--paper);
+    border-color: var(--steel-line);
+  }
+  .btn-ghost:hover {
+    border-color: var(--signal-teal);
+    color: var(--signal-teal);
+  }
+
+  /* ---------- section shell ---------- */
+  .section{ padding:100px 40px; max-width:1180px; margin:0 auto; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:46px; gap:24px; flex-wrap:wrap; }
+  .section-head h2{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(1.7rem, 3vw, 2.4rem);
+    color:var(--paper);
+  }
+  .section-head .tag{
+    font-family:var(--font-mono); font-size:12px; color:var(--signal-teal); letter-spacing:2px;
+  }
+  .pill{
+    font-family:var(--font-mono); font-size:10.5px; color:var(--paper-dim);
+    border:1px solid var(--steel-line); padding:4px 9px; border-radius:20px;
+  }
+
+  /* ---------- Experience Section ---------- */
+  .experience-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 50px;
+  }
+  .subsection-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--signal-teal);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--steel-line-soft);
+    padding-bottom: 8px;
+  }
+  .subsection-title.amber {
+    color: var(--signal-amber);
+  }
+  .timeline-card {
+    background: var(--harbor-panel);
+    border: 1px solid var(--steel-line);
+    border-radius: 3px;
+    padding: 24px;
+    margin-bottom: 24px;
+    position: relative;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .timeline-card:hover {
+    border-color: var(--steel-line);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
+  }
+  .timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0; width: 3px;
+    background: var(--card-accent, var(--signal-teal));
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-bottom: 12px;
+    color: var(--paper-faint);
+  }
+  .card-badge {
+    background: var(--steel-line-soft);
+    padding: 2px 8px;
+    border-radius: 2px;
+    color: var(--paper-dim);
+    font-size: 10px;
+  }
+  .timeline-card h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+  .card-org {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--signal-amber);
+    margin-bottom: 16px;
+  }
+  .card-bullets {
+    padding-left: 18px;
+    color: var(--paper-dim);
+    font-size: 13.5px;
+  }
+  .card-bullets li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .card-desc {
+    color: var(--paper-dim);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .card-metric {
+    font-size: 13px;
+    color: var(--paper-dim);
+    margin-top: 12px;
+    border-top: 1px solid var(--steel-line-soft);
+    padding-top: 10px;
+  }
+  .card-metric strong {
+    color: var(--signal-amber);
+  }
+
+  /* ---------- Projects Section ---------- */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 10px;
+  }
+  .project-item {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    border-bottom: 1px solid var(--steel-line-soft);
+    padding-bottom: 40px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .project-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .project-meta-col {
+    font-family: var(--font-mono);
+  }
+  .project-idx {
+    font-size: 44px;
+    color: var(--steel-line);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .project-tag-tag {
+    font-size: 11px;
+    color: var(--signal-teal);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .project-date {
+    font-size: 11px;
+    color: var(--paper-faint);
+  }
+  .project-detail h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--paper);
+  }
+  .project-desc {
+    font-size: 14.5px;
+    color: var(--paper-dim);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .project-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+    background: var(--harbor-panel-2);
+    border: 1px solid var(--steel-line-soft);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .project-metrics .metric {}
+  .project-metrics .metric .v {
+    font-family: var(--font-display);
+    color: var(--signal-amber);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .project-metrics .metric .l {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--paper-faint);
+    margin-top: 2px;
+  }
+  .project-tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .btn-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--signal-amber);
+    border: 1px solid var(--steel-line);
+    padding: 8px 16px;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+  }
+  .btn-project-link:hover {
+    color: var(--harbor-black);
+    background: var(--signal-amber);
+    border-color: var(--signal-amber);
+  }
+  .github-icon {
+    transition: stroke 0.2s ease;
+    stroke: var(--signal-amber);
+  }
+  .btn-project-link:hover .github-icon {
+    stroke: var(--harbor-black);
+  }
+
+  /* ---------- About & Skills section ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+    margin-bottom: 60px;
+  }
+  .about-grid h1{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(2rem,4vw,3rem); margin-bottom:20px;
+  }
+  .about-grid .bio{ color:var(--paper-dim); font-size:15.5px; margin-bottom:26px; line-height:1.6; }
+  .about-grid .bio strong{ color:var(--paper); font-weight:600; }
+  .contact-block{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+  .contact-block a{ font-family:var(--font-mono); font-size:13px; color:var(--paper-dim); display:flex; gap:10px; align-items:center; }
+  .contact-block a:hover{ color:var(--signal-amber); }
+  .contact-block .k{ color:var(--paper-faint); width:64px; display:inline-block; }
+
+  .radar-wrap{ display:flex; align-items:center; justify-content:center; }
+  .radar{
+    width:280px; height:280px; border-radius:50%; position:relative;
+    border:1px solid var(--steel-line);
+    background: radial-gradient(circle, transparent 0%, transparent 68%, var(--steel-line-soft) 69%, transparent 70%);
+  }
+  .radar::before, .radar::after{
+    content:''; position:absolute; border-radius:50%; border:1px solid var(--steel-line-soft);
+  }
+  .radar::before{ inset:40px; }
+  .radar::after{ inset:90px; }
+  .radar .sweep{
+    position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(79,193,176,0.35), transparent 40%);
+    animation:sweep 4s linear infinite;
+  }
+  @keyframes sweep{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+  .radar .core{
+    position:absolute; top:50%; left:50%; width:8px; height:8px; margin:-4px;
+    background:var(--signal-amber); border-radius:50%; box-shadow:0 0 12px var(--signal-amber);
+  }
+  .radar .blip{ position:absolute; width:5px; height:5px; border-radius:50%; background:var(--signal-teal); box-shadow:0 0 8px var(--signal-teal); }
+
+  /* Skills Tag Cloud Section */
+  .skills-cloud-section {
+    margin-bottom: 60px;
+  }
+  .skills-cloud-head {
+    margin-bottom: 32px;
+  }
+  .skills-cloud-head h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .skills-cloud-head p {
+    font-size: 14px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+  .skills-cloud-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .skill-group-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--signal-teal);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-group-label.amber { color: var(--signal-amber); }
+  .skill-group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--steel-line-soft);
+  }
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--harbor-black);
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: default;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18), 0 0 0 1px rgba(255,255,255,0.15);
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, background 0.2s ease;
+    animation: floatTag var(--float-dur, 4s) ease-in-out infinite alternate;
+    animation-delay: var(--float-delay, 0s);
+    will-change: transform;
+    user-select: none;
+  }
+  .skill-tag:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28), 0 0 0 1.5px rgba(255,255,255,0.4);
+    background: #f0f0f0;
+  }
+  @keyframes floatTag {
+    0%   { transform: translateY(0px) rotate(var(--tilt-a, -1deg)); }
+    100% { transform: translateY(var(--float-amt, -7px)) rotate(var(--tilt-b, 1deg)); }
+  }
+
+  .two-col{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+  }
+  .mini-card{ background:var(--harbor-panel); border:1px solid var(--steel-line); border-radius:3px; padding:24px; }
+  .mini-card h4{ font-family:var(--font-display); font-size:15px; margin-bottom:10px; }
+  .mini-list{ display:flex; flex-direction:column; gap:14px; }
+  
+  .code-badges{ display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; }
+  .code-badge{ border:1px solid var(--steel-line); border-radius:3px; padding:14px 18px; }
+  .code-badge .plat{ font-family:var(--font-mono); font-size:11px; color:var(--signal-amber); letter-spacing:1px; }
+  .code-badge .stat{ font-family:var(--font-display); font-size:16px; margin-top:4px; }
+  .code-badge .sub{ font-family:var(--font-mono); font-size:10.5px; color:var(--paper-faint); margin-top:3px; }
+
+  footer{
+    border-top:1px solid var(--steel-line);
+    padding:34px 40px; display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:11px; color:var(--paper-faint); letter-spacing:1px;
+    flex-wrap:wrap; gap:12px;
+  }
+  footer a:hover{ color:var(--signal-teal); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 880px){
+    .topbar{ padding:16px 20px; }
+    .topbar.sticky { padding: 12px 20px; }
+    nav.mainnav a{ padding:6px 10px; font-size:11px; }
+    .cover-content { grid-template-columns: 1fr; padding: 0 22px; text-align: center; }
+    .cover-eyebrow { justify-content: center; }
+    .cover-eyebrow::before { display: none; }
+    .cover-desc { margin-left: auto; margin-right: auto; }
+    .avatar-container { margin: 0 auto; max-width: 300px; height: auto; min-height: 200px; }
+    .floating-telemetry { display: none; }
+    .section{ padding:70px 22px; }
+    .experience-layout { grid-template-columns: 1fr; gap: 40px; }
+    .project-item { grid-template-columns: 1fr; gap: 20px; padding-bottom: 30px; }
+    .project-idx { font-size: 36px; }
+    .about-grid{ grid-template-columns:1fr; gap: 40px; }
+    .skills-cloud-grid { grid-template-columns: 1fr; }
+    .two-col{ grid-template-columns:1fr; gap: 30px; }
+    .radar-wrap{ margin-top:10px; }
+    footer{ padding:26px 22px; flex-direction:column; align-items:flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-underlay"></div>
+
+<header class="topbar" id="main-header">
+  <a href="#cover" class="brand"><span class="dot"></span> BHARGAV SONAWANE</a>
+  <nav class="mainnav">
+    <a href="#experience" class="nav-link">EXPERIENCE</a>
+    <a href="#project" class="nav-link">PROJECTS</a>
+    <a href="#about" class="nav-link">ABOUT</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ COVER / HERO ============ -->
+  <section id="cover" class="cover-page scroll-section">
+    <canvas id="hero-canvas"></canvas>
+    <div class="cover-content">
+      <div class="cover-left">
+        <div class="cover-eyebrow">PORTFOLIO</div>
+        <h1>BHARGAV<br/><span class="accent">SONAWANE</span></h1>
+        <div class="cover-subtitle">Data Analytics &amp; Cloud Operations Engineer</div>
+        <p class="cover-desc">Building end-to-end predictive analytics pipelines, cloud data lakes, and administrative portals for enterprise and institutional operations.</p>
+        <div style="display:flex; gap:16px;">
+          <a href="#experience" class="btn btn-primary">Explore Portfolio &darr;</a>
+          <a href="#about" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+      <div class="cover-right">
+        <!-- Kept layout columns intact; 3D robot character renders in Three.js behind this box -->
+        <!-- <div class="avatar-container">
+          Floating decorative telemetry items
+          <div class="floating-telemetry item-1"><span>SELECT * FROM transactions</span></div>
+          <div class="floating-telemetry item-2"><span>Prophet.predict()</span></div>
+          <div class="floating-telemetry item-3"><span>Supabase RLS: Active</span></div>
+        </div> -->
+      </div>
+    </div>
+    <div class="scroll-hint"><span class="line"></span>SCROLL DOWN</div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="scroll-section section">
+    <div class="section-head">
+      <div>
+        <div class="tag">01 / TRACK RECORD</div>
+        <h2>Experience &amp; Leadership</h2>
+      </div>
+    </div>
+
+    <div class="experience-layout">
+      <!-- Left Column: Work & Leadership -->
+      <div>
+        <h3 class="subsection-title"><span class="dot" style="width: 5px; height: 5px; background: var(--signal-teal); display: inline-block; border-radius: 50%; box-shadow: 0 0 6px var(--signal-teal);"></span> WORK EXPERIENCE</h3>
+        
+        <div class="timeline-card" style="--card-accent: var(--signal-teal);">
+          <div class="card-meta">
+            <span>JUN 2026 – JUL 2026</span>
+            <span class="card-badge">SURAT, GUJARAT</span>
+          </div>
+          <h4>Data Analytics Intern</h4>
+          <div class="card-org">Adani Ports and SEZ Ltd., Hazira</div>
+          <ul class="card-bullets">
+            <li>Developed two full-stack analytics systems, <strong>TradeFlow Forecast</strong> and <strong>PulseOps</strong>, self-initiated with no formal task assignment after evaluating five candidate problem areas.</li>
+            <li>Built working knowledge of port operations through cross-team exposure — berth allocation and turnaround scheduling, crane/yard resource deployment, vessel patterns, and throughput across streams — and applied it directly to analytics design.</li>
+            <li>Operated across python, MS SQL Server, AWS (S3, Glue, Athena), and Power BI, moving reporting from historical averages to forward-looking, data-driven planning.</li>
+          </ul>
+        </div>
+
+        <h3 class="subsection-title" style="margin-top: 40px;"><span class="dot" style="width: 5px; height: 5px; background: var(--signal-teal); display: inline-block; border-radius: 50%; box-shadow: 0 0 6px var(--signal-teal);"></span> LEADERSHIP &amp; EXTRACURRICULARS</h3>
+        
+        <div class="timeline-card" style="--card-accent: var(--signal-amber);">
+          <div class="card-meta">
+            <span>SEP 2025 – PRESENT</span>
+            <span class="card-badge">MANAGEMENT</span>
+          </div>
+          <h4>General Secretary</h4>
+          <div class="card-org">Google Gemini Student Club</div>
+          <p class="card-desc">Founded and lead a 50-member community around Google AI tools; coordinate technical workshops and developer sessions.</p>
+        </div>
+
+        <div class="timeline-card" style="--card-accent: var(--signal-amber); margin-top: 20px;">
+          <div class="card-meta">
+            <span>JAN 2025 – FEB 2026</span>
+            <span class="card-badge">OPERATIONS</span>
+          </div>
+          <h4>Secretary &amp; Community Manager</h4>
+          <div class="card-org">AsTech Club</div>
+          <p class="card-desc">Managed operations for 120+ members; recognized by an industry jury (HR &amp; Tech) for professional presence and structured communication.</p>
+        </div>
+      </div>
+
+      <!-- Right Column: Education (Original structure kept) -->
+      <div>
+        <h3 class="subsection-title amber"><span class="dot" style="width: 5px; height: 5px; background: var(--signal-amber); display: inline-block; border-radius: 50%; box-shadow: 0 0 6px var(--signal-amber);"></span> EDUCATION</h3>
+        
+        <div class="timeline-card" style="--card-accent: var(--signal-amber);">
+          <div class="card-meta">
+            <span>2024 – 2028</span>
+            <span class="card-badge">MIT ADT UNIVERSITY</span>
+          </div>
+          <h4>B.Tech, Computer Science &amp; Engineering</h4>
+          <div class="card-org">Big Data and Cloud Engineering · Pune, Maharashtra</div>
+          <p class="card-metric">CGPA: <strong>7.85</strong></p>
+        </div>
+
+        <div class="timeline-card" style="--card-accent: var(--steel-line); margin-top: 20px;">
+          <div class="card-meta">
+            <span>2012 – 2024</span>
+            <span class="card-badge">SURAT, GUJARAT</span>
+          </div>
+          <h4>Ryan International School</h4>
+          <div class="card-org">HSC &amp; SSC Board Education</div>
+          <p class="card-metric">HSC: <strong>84%</strong> &nbsp;·&nbsp; SSC: <strong>81.5%</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="project" class="scroll-section section">
+    <div class="section-head">
+      <div>
+        <div class="tag">02 / MANIFEST</div>
+        <h2>Full Project Log</h2>
+      </div>
+    </div>
+
+    <div class="projects-list">
+      
+      <!-- Project 1: TradeFlow Forecast -->
+      <div class="project-item" data-category="analytics">
+        <div class="project-meta-col">
+          <div class="project-idx">01</div>
+          <div class="project-tag-tag">FORECASTING ENGINE</div>
+          <div class="project-date">JUNE 2026 – JULY 2026</div>
+        </div>
+        <div class="project-detail">
+          <h3>TradeFlow Forecast — Cargo Volume Forecasting System</h3>
+          <p class="project-desc">Engineered a time-series forecasting model using Facebook Prophet based on 3,291 daily trade records. Projections target cargo volumes and monsoon resource drops to assist berth allocation and crane utilization planning at Hazira terminal. Deployed via AWS S3/Glue/Athena pipelines and visualized on a 4-page Power BI dashboard.</p>
+          <div class="project-metrics">
+            <div class="metric"><div class="v">3.92%</div><div class="l">MAPE</div></div>
+            <div class="metric"><div class="v">0.554 MMT</div><div class="l">MAE</div></div>
+            <div class="metric"><div class="v">–25%</div><div class="l">MONSOON DIP PROJ</div></div>
+            <div class="metric"><div class="v">+18%</div><div class="l">Q4 SURGE PROJ</div></div>
+          </div>
+          <div class="project-tech-row">
+            <span class="pill">Python (Prophet)</span><span class="pill">AWS S3</span><span class="pill">AWS Glue / Athena</span><span class="pill">MS SQL Server</span><span class="pill">Power BI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BitsbyBhargav/tradeflow-forecast" target="_blank" rel="noopener" class="btn-project-link">
+              <svg class="github-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View GitHub Repository &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: PulseOps -->
+      <div class="project-item" data-category="analytics">
+        <div class="project-meta-col">
+          <div class="project-idx">02</div>
+          <div class="project-tag-tag">PREDICTIVE MAINTENANCE</div>
+          <div class="project-date">JUNE 2026 – JULY 2026</div>
+        </div>
+        <div class="project-detail">
+          <h3>PulseOps — Predictive Maintenance Intelligence System</h3>
+          <p class="project-desc">Developed a machine learning classifier in Scikit-learn (Random Forest) running on 10,000 telemetry logs. Successfully flags crane and floor equipment failures 24–48 hours in advance, parsing torque strains, tool wear, and thermal differential sensor events. Shipped as an operational monitoring dashboard for technicians.</p>
+          <div class="project-metrics">
+            <div class="metric"><div class="v">0.980</div><div class="l">ROC-AUC</div></div>
+            <div class="metric"><div class="v">97.6%</div><div class="l">ACCURACY</div></div>
+            <div class="metric"><div class="v">82.4%</div><div class="l">RECALL RATE</div></div>
+            <div class="metric"><div class="v">12 / 2,000</div><div class="l">MISSED FAILURES</div></div>
+          </div>
+          <div class="project-tech-row">
+            <span class="pill">Python (Scikit-learn)</span><span class="pill">Random Forest</span><span class="pill">MS SQL Server</span><span class="pill">Power BI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BitsbyBhargav/pulseops" target="_blank" rel="noopener" class="btn-project-link">
+              <svg class="github-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View GitHub Repository &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Customer Transaction Analytics -->
+      <div class="project-item" data-category="analytics">
+        <div class="project-meta-col">
+          <div class="project-idx">03</div>
+          <div class="project-tag-tag">DATABASE &amp; BI SUITE</div>
+          <div class="project-date">MARCH 2026 – APRIL 2026</div>
+        </div>
+        <div class="project-detail">
+          <h3>Customer Transaction Analytics — End-to-End Suite</h3>
+          <p class="project-desc">Engineered a 5-table relational schema with FK and CHECK constraints, writing 35+ complex SQL queries (CTEs, DENSE_RANK, LAG, NTILE) to analyze customer transaction patterns and YoY segment growth. Transferred into a Power BI model identifying Delhi as the top revenue source, and quantifying recoverable leaks in card vs COD payment failures.</p>
+          <div class="project-metrics">
+            <div class="metric"><div class="v">₹402.03K</div><div class="l">TOP MARKET (DELHI)</div></div>
+            <div class="metric"><div class="v">₹39K</div><div class="l">RECOVERABLE REV</div></div>
+            <div class="metric"><div class="v">32.26%</div><div class="l">PAYMENT FAIL YoY</div></div>
+            <div class="metric"><div class="v">35+</div><div class="l">T-SQL QUERIES</div></div>
+          </div>
+          <div class="project-tech-row">
+            <span class="pill">MS SQL Server</span><span class="pill">Power BI (DAX)</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">Seaborn</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BitsbyBhargav/Customer-Transaction-Analytics-" target="_blank" rel="noopener" class="btn-project-link">
+              <svg class="github-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View GitHub Repository &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: Bank Marketing Analysis -->
+      <div class="project-item" data-category="analytics">
+        <div class="project-meta-col">
+          <div class="project-idx">04</div>
+          <div class="project-tag-tag">DATA ANALYSIS PIPELINE</div>
+          <div class="project-date">JUNE 2026 (30-DAY SUITE)</div>
+        </div>
+        <div class="project-detail">
+          <h3>Bank Marketing Analysis — End-to-End Campaign Pipeline</h3>
+          <p class="project-desc">Built a multi-tool analytics pipeline to optimize telephone term deposit subscriptions for a Portuguese bank. Extracted data profiles on 41,188 records, processed EDA and statistical models in Python (Logistic Regression), stored clean data on AWS S3, executed cloud-queries via Athena, and deployed an executive Power BI dashboard demonstrating key conversion factors.</p>
+          <div class="project-metrics">
+            <div class="metric"><div class="v">11.3%</div><div class="l">CONVERSION RATE</div></div>
+            <div class="metric"><div class="v">41,188</div><div class="l">CUSTOMER RECORDS</div></div>
+            <div class="metric"><div class="v">1–2 Calls</div><div class="l">OPTIMAL FREQUENCY</div></div>
+            <div class="metric"><div class="v">Logistic Reg</div><div class="l">CLASSIFICATION MODEL</div></div>
+          </div>
+          <div class="project-tech-row">
+            <span class="pill">Python (Pandas)</span><span class="pill">Scikit-learn</span><span class="pill">MS SQL Server</span><span class="pill">AWS S3</span><span class="pill">AWS Athena</span><span class="pill">Power BI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BitsbyBhargav/bank-marketing-analysis" target="_blank" rel="noopener" class="btn-project-link">
+              <svg class="github-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View GitHub Repository &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5: ClubOps -->
+      <div class="project-item" data-category="systems">
+        <div class="project-meta-col">
+          <div class="project-idx">05</div>
+          <div class="project-tag-tag">WEB &amp; SYSTEM GOVERNANCE</div>
+          <div class="project-date">SEP 2025 – PRESENT</div>
+        </div>
+        <div class="project-detail">
+          <h3>ClubOps — Centralized Governance &amp; Operations System</h3>
+          <p class="project-desc">A professional management portal to digitize administrative workflows for student clubs at MIT ADT. Conceptualized out of operational friction to replace slow email approvals with live tracking, role-based dashboard routing (Admin vs Club Head), and audit-ready reports. Built on a serverless-lite cloud architecture featuring Supabase PostgreSQL and RLS.</p>
+          <div class="project-metrics">
+            <div class="metric"><div class="v">Supabase</div><div class="l">BACKEND CLOUD</div></div>
+            <div class="metric"><div class="v">RLS Active</div><div class="l">SECURITY POLICY</div></div>
+            <div class="metric"><div class="v">50+</div><div class="l">Google Gemini Club Members</div></div>
+            <div class="metric"><div class="v">Zero Install</div><div class="l">ARCHITECTURE</div></div>
+          </div>
+          <div class="project-tech-row">
+            <span class="pill">HTML5</span><span class="pill">Tailwind CSS</span><span class="pill">JavaScript (ES6+)</span><span class="pill">Supabase DB</span><span class="pill">PostgreSQL</span><span class="pill">Git / GitHub Pages</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BitsbyBhargav/ClubOps--Insitutional--Portal" target="_blank" rel="noopener" class="btn-project-link">
+              <svg class="github-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View GitHub Repository &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT & SKILLS ============ -->
+  <section id="about" class="scroll-section section">
+    
+    <div class="about-grid">
+      <div>
+        <div class="cover-eyebrow">ABOUT</div>
+        <h1>Hi, I'm Bhargav.</h1>
+        <p class="bio"><strong>Computer Science student at MIT ADT University</strong>, specializing in Big Data and Cloud Engineering. I build analytics systems that go all the way from raw operational data to a dashboard someone actually uses — most recently for cargo forecasting and equipment risk at a live port terminal.</p>
+        <p class="bio">Outside of data work, I lead the <strong>Google Gemini Student Club</strong> as General Secretary and have been recognized by industry (HR &amp; Tech) juries for structured communication and presentation skills.</p>
+        <div class="contact-block">
+          <a href="mailto:officialbhargav22@gmail.com"><span class="k">MAIL</span> officialbhargav22@gmail.com</a>
+          <a href="tel:+918128474553"><span class="k">PHONE</span> +91 8128474553</a>
+          <a href="https://www.linkedin.com/in/bhargav-sonawane-b50605327/" target="_blank" rel="noopener"><span class="k">LINKEDIN</span> /in/bhargav-sonawane</a>
+          <a href="https://github.com/BitsbyBhargav" target="_blank" rel="noopener"><span class="k">GITHUB</span> /BitsbyBhargav</a>
+        </div>
+      </div>
+      <div class="radar-wrap">
+        <div class="radar" id="radar">
+          <div class="sweep"></div>
+          <div class="core"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Tag Cloud -->
+    <div class="skills-cloud-section">
+      <div class="skills-cloud-head">
+        <h3>Tech &amp; Skills</h3>
+        <p>Hover over any tag to interact.</p>
+      </div>
+      <div class="skills-cloud-grid">
+        <div>
+          <div class="skill-group-label">TECHNICAL CODING SKILLS</div>
+          <div class="tag-cloud" id="tech-tag-cloud"></div>
+        </div>
+        <div>
+          <div class="skill-group-label amber">PROFESSIONAL SKILLS</div>
+          <div class="tag-cloud" id="prof-tag-cloud"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coding Profiles & Languages -->
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Coding Profile</h4>
+        <div class="code-badges">
+          <div class="code-badge">
+            <div class="plat">LEETCODE</div>
+            <div class="stat">50 solved</div>
+            <div class="sub">33 Easy · 16 Medium · 1 Hard</div>
+          </div>
+          <div class="code-badge">
+            <div class="plat">HACKERRANK</div>
+            <div class="stat">Silver Badge</div>
+            <div class="sub">SQL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <h4>Languages &amp; Core Competency</h4>
+        <div style="margin-top:22px;">
+          <div class="stack-row">
+            <span class="pill">English</span><span class="pill">Hindi</span><span class="pill">Gujarati</span><span class="pill">Marathi</span><span class="pill">French (Beginner)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 BHARGAV SONAWANE</div>
+  <div>
+    <a href="https://github.com/BitsbyBhargav" target="_blank" rel="noopener">GITHUB</a> &nbsp;·&nbsp; 
+    <a href="https://www.linkedin.com/in/bhargav-sonawane-b50605327/" target="_blank" rel="noopener">LINKEDIN</a> &nbsp;·&nbsp;
+    <a href="mailto:officialbhargav22@gmail.com">MAIL</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- Navigation Scroll Spy & Sticky Header ----------
+  (function initNav() {
+    const sections = document.querySelectorAll('.scroll-section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const header = document.getElementById('main-header');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        header.classList.add('sticky');
+      } else {
+        header.classList.remove('sticky');
+      }
+    });
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -50% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  })();
+
+  // ---------- Radar Blips Positioning (About page) ----------
+  (function initRadar() {
+    const radar = document.getElementById('radar');
+    if (!radar) return;
+    const blipPositions = [
+      {top:'30%', left:'62%'}, {top:'55%', left:'25%'}, {top:'70%', left:'68%'},
+      {top:'22%', left:'40%'}, {top:'45%', left:'75%'}
+    ];
+    blipPositions.forEach((pos, i) => {
+      const b = document.createElement('div');
+      b.className = 'blip';
+      b.style.top = pos.top; b.style.left = pos.left;
+      b.style.animation = `pulse ${2 + i * 0.4}s ease-in-out infinite`;
+      radar.appendChild(b);
+    });
+  })();
+
+  // ---------- Three.js Hero Scene (Cover background & Character) ----------
+  (function initHero(){
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0c1a20, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+    camera.position.set(0, 2.4, 13);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x0c1a20, 1.0); // Solid clear color matching Harbor Black
+
+    // lighting
+    scene.add(new THREE.AmbientLight(0x3a4a50, 1.1));
+    const amberLight = new THREE.PointLight(0xe7a33e, 3.2, 30);
+    amberLight.position.set(-6, 5, 4);
+    scene.add(amberLight);
+    const tealLight = new THREE.PointLight(0x4fc1b0, 3.2, 30);
+    tealLight.position.set(6, -2, 6);
+    scene.add(tealLight);
+    const rim = new THREE.DirectionalLight(0xedede6, 0.5);
+    rim.position.set(0, 8, -5);
+    scene.add(rim);
+
+    // Create stylized 3D hero character behind the content
+    const characterGroup = new THREE.Group();
+
+    const torsoGeo = new THREE.BoxGeometry(1.5, 1.8, 0.9);
+    const torsoMat = new THREE.MeshStandardMaterial({
+      color: 0x132530,
+      metalness: 0.8,
+      roughness: 0.2
+    });
+    const torso = new THREE.Mesh(torsoGeo, torsoMat);
+    torso.position.y = -0.1;
+    characterGroup.add(torso);
+
+    const plateGeo = new THREE.BoxGeometry(1.2, 1.2, 0.2);
+    const plateMat = new THREE.MeshStandardMaterial({
+      color: 0x2c424b,
+      metalness: 0.6,
+      roughness: 0.4
+    });
+    const plate = new THREE.Mesh(plateGeo, plateMat);
+    plate.position.set(0, 0.1, 0.45);
+    torso.add(plate);
+
+    const coreGeo = new THREE.SphereGeometry(0.2, 16, 16);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x4fc1b0,
+      emissive: 0x4fc1b0,
+      emissiveIntensity: 2.2
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    core.position.set(0, 0.2, 0.55);
+    torso.add(core);
+
+    const headGroup = new THREE.Group();
+    headGroup.position.y = 1.2;
+
+    const neckGeo = new THREE.CylinderGeometry(0.25, 0.25, 0.35, 16);
+    const neckMat = new THREE.MeshStandardMaterial({ color: 0x2c424b, metalness: 0.8 });
+    const neck = new THREE.Mesh(neckGeo, neckMat);
+    neck.position.y = -0.15;
+    headGroup.add(neck);
+
+    const headGeo = new THREE.SphereGeometry(0.55, 32, 32);
+    const headMat = new THREE.MeshStandardMaterial({
+      color: 0x132530,
+      metalness: 0.7,
+      roughness: 0.3
+    });
+    const head = new THREE.Mesh(headGeo, headMat);
+    headGroup.add(head);
+
+    const visorGeo = new THREE.BoxGeometry(0.7, 0.16, 0.25);
+    const visorMat = new THREE.MeshStandardMaterial({
+      color: 0xe7a33e,
+      emissive: 0xe7a33e,
+      emissiveIntensity: 3.0
+    });
+    const visor = new THREE.Mesh(visorGeo, visorMat);
+    visor.position.set(0, 0.05, 0.45);
+    headGroup.add(visor);
+
+    const antGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8);
+    const antMat = new THREE.MeshStandardMaterial({ color: 0x4fc1b0, emissive: 0x4fc1b0, emissiveIntensity: 0.5 });
+    const leftAnt = new THREE.Mesh(antGeo, antMat);
+    leftAnt.position.set(-0.5, 0.5, 0);
+    leftAnt.rotation.z = 0.2;
+    headGroup.add(leftAnt);
+
+    const rightAnt = leftAnt.clone();
+    rightAnt.position.x = 0.5;
+    rightAnt.rotation.z = -0.2;
+    headGroup.add(rightAnt);
+
+    characterGroup.add(headGroup);
+
+    const shoulderGeo = new THREE.SphereGeometry(0.24, 16, 16);
+    const shoulderMat = new THREE.MeshStandardMaterial({ color: 0x2c424b, metalness: 0.8 });
+    const upperArmGeo = new THREE.CylinderGeometry(0.14, 0.12, 0.8, 16);
+    const forearmGeo = new THREE.CylinderGeometry(0.12, 0.1, 0.8, 16);
+    const jointGeo = new THREE.SphereGeometry(0.16, 16, 16);
+    const armMat = new THREE.MeshStandardMaterial({ color: 0x132530, metalness: 0.7 });
+
+    const leftArmGroup = new THREE.Group();
+    leftArmGroup.position.set(-1.0, 0.5, 0.1);
+    const leftShoulder = new THREE.Mesh(shoulderGeo, shoulderMat);
+    leftArmGroup.add(leftShoulder);
+    const leftUpper = new THREE.Mesh(upperArmGeo, armMat);
+    leftUpper.position.set(0, -0.4, 0);
+    leftArmGroup.add(leftUpper);
+    const leftElbow = new THREE.Mesh(jointGeo, shoulderMat);
+    leftElbow.position.set(0, -0.8, 0);
+    leftArmGroup.add(leftElbow);
+    const leftForearm = new THREE.Mesh(forearmGeo, armMat);
+    leftForearm.position.set(0, -0.4, 0.3);
+    leftForearm.rotation.x = 1.1;
+    leftElbow.add(leftForearm);
+    characterGroup.add(leftArmGroup);
+
+    const rightArmGroup = new THREE.Group();
+    rightArmGroup.position.set(1.0, 0.5, 0.1);
+    const rightShoulder = new THREE.Mesh(shoulderGeo, shoulderMat);
+    rightArmGroup.add(rightShoulder);
+    const rightUpper = new THREE.Mesh(upperArmGeo, armMat);
+    rightUpper.position.set(0, -0.4, 0);
+    rightArmGroup.add(rightUpper);
+    const rightElbow = new THREE.Mesh(jointGeo, shoulderMat);
+    rightElbow.position.set(0, -0.8, 0);
+    rightArmGroup.add(rightElbow);
+    const rightForearm = new THREE.Mesh(forearmGeo, armMat);
+    rightForearm.position.set(0, -0.4, 0.3);
+    rightForearm.rotation.x = 1.1;
+    rightElbow.add(rightForearm);
+    characterGroup.add(rightArmGroup);
+
+    const laptopBaseGeo = new THREE.BoxGeometry(0.9, 0.05, 0.6);
+    const laptopMat = new THREE.MeshStandardMaterial({
+      color: 0x4fc1b0,
+      emissive: 0x4fc1b0,
+      emissiveIntensity: 1.2,
+      transparent: true,
+      opacity: 0.7,
+      roughness: 0.1
+    });
+    const laptopBase = new THREE.Mesh(laptopBaseGeo, laptopMat);
+    laptopBase.position.set(0, -1.0, 0.8);
+    characterGroup.add(laptopBase);
+
+    const laptopScreenGeo = new THREE.BoxGeometry(0.9, 0.6, 0.04);
+    const laptopScreen = new THREE.Mesh(laptopScreenGeo, laptopMat);
+    laptopScreen.position.set(0, -0.72, 0.6);
+    laptopScreen.rotation.x = -0.3;
+    characterGroup.add(laptopScreen);
+
+    scene.add(characterGroup);
+
+    // ambient crates
+    const palette = [0xe7a33e, 0x4fc1b0, 0x2c424b, 0xc1553a, 0x93a7ac];
+    const group = new THREE.Group();
+    const boxes = [];
+    const boxCount = 14;
+
+    for(let i=0; i<boxCount; i++){
+      const w = 1.4 + Math.random()*0.5;
+      const h = 0.8 + Math.random()*0.4;
+      const d = 0.9;
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mat = new THREE.MeshStandardMaterial({
+        color: palette[i % palette.length],
+        roughness:0.55, metalness:0.35,
+        emissive: palette[i % palette.length],
+        emissiveIntensity:0.06
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+
+      const edges = new THREE.EdgesGeometry(geo);
+      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color:0x0c1a20, transparent:true, opacity:0.4 }));
+      mesh.add(line);
+
+      const radius = 4.5 + Math.random()*3.5;
+      const angle = (i / boxCount) * Math.PI * 2 + Math.random()*0.4;
+      mesh.position.set(
+        Math.cos(angle) * radius,
+        (Math.random()-0.5) * 5,
+        Math.sin(angle) * radius - 2
+      );
+      mesh.rotation.set(Math.random()*0.4, Math.random()*Math.PI, Math.random()*0.2);
+
+      mesh.userData = {
+        baseY: mesh.position.y,
+        speed: 0.3 + Math.random()*0.4,
+        offset: Math.random()*Math.PI*2,
+        rotSpeed: (Math.random()-0.5) * 0.1
+      };
+
+      boxes.push(mesh);
+      group.add(mesh);
+    }
+    scene.add(group);
+
+    // dock floor grid
+    const gridHelper = new THREE.GridHelper(40, 28, 0x2c424b, 0x1c2f37);
+    gridHelper.position.y = -5;
+    scene.add(gridHelper);
+
+    let mouseX = 0, mouseY = 0;
+    
+    function updatePointer(x, y) {
+      mouseX = (x / window.innerWidth - 0.5);
+      mouseY = (y / window.innerHeight - 0.5);
+    }
+    
+    window.addEventListener('mousemove', (e) => {
+      updatePointer(e.clientX, e.clientY);
+    });
+    
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    });
+
+    function resize(){
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+
+      if (w < 880) {
+        characterGroup.position.set(0.1, -0.35, -0.95);
+        characterGroup.scale.set(1.05, 1.05, 1.05);
+      } else {
+        characterGroup.position.set(0.2, -0.1, -0.05);
+        characterGroup.scale.set(1.5, 1.5, 1.5);
+      }
+    }
+    window.addEventListener('resize', resize);
+
+    resize();
+    const clock = new THREE.Clock();
+
+    function animate(){
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if(!reduceMotion){
+        // rotate ambient crates
+        group.rotation.y = t * 0.04;
+        boxes.forEach(mesh => {
+          const d = mesh.userData;
+          mesh.position.y = d.baseY + Math.sin(t * d.speed + d.offset) * 0.3;
+          mesh.rotation.y += d.rotSpeed * 0.01;
+        });
+
+        // camera parallax
+        camera.position.x += (mouseX * 2.0 - camera.position.x) * 0.03;
+        camera.position.y += (2.4 - mouseY * 1.2 - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, -1);
+
+        let targetHeadRotY = mouseX * 1.2;
+        let targetHeadRotX = mouseY * 0.8;
+        headGroup.rotation.y += (targetHeadRotY - headGroup.rotation.y) * 0.05;
+        headGroup.rotation.x += (targetHeadRotX - headGroup.rotation.x) * 0.05;
+
+        let targetTorsoRotY = mouseX * 0.3;
+        torso.rotation.y += (targetTorsoRotY - torso.rotation.y) * 0.03;
+
+        leftForearm.rotation.x = 1.1 + Math.sin(t * 10) * 0.06;
+        rightForearm.rotation.x = 1.1 + Math.cos(t * 10) * 0.06;
+
+        leftArmGroup.rotation.z = Math.sin(t * 1.5) * 0.02 - 0.04;
+        rightArmGroup.rotation.z = -Math.sin(t * 1.5) * 0.02 + 0.04;
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  })();
+</script>
+
+<script>
+  // ---------- Skills Tag Cloud ----------
+  (function initTagCloud() {
+    const techSkills = [
+      'SQL (T-SQL)', 'Window Functions', 'CTEs & Joins', 'Python', 'Pandas',
+      'Scikit-learn', 'Facebook Prophet', 'PostgreSQL', 'Supabase',
+      'AWS S3', 'AWS Glue', 'Athena', 'Power BI', 'DAX', 'Git / GitHub', 'Tailwind CSS'
+    ];
+    const profSkills = [
+      'Data Analysis', 'Machine Learning', 'Data Engineering',
+      'Business Intelligence', 'Operations', 'Governance',
+      'Leadership', 'Public Speaking', 'Community Org', 'Presentation'
+    ];
+
+    function buildCloud(containerId, skills) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      skills.forEach((skill, i) => {
+        const tag = document.createElement('span');
+        tag.className = 'skill-tag';
+        tag.textContent = skill;
+        // Stagger floats so they don't all move in sync
+        const dur  = (3.2 + (i % 5) * 0.6).toFixed(1);
+        const delay= (-(i * 0.37) % 3).toFixed(2);
+        const amt  = (5 + (i % 4) * 2);
+        const ta   = ((i % 3) - 1) * 1.2;
+        const tb   = -ta;
+        tag.style.setProperty('--float-dur',   `${dur}s`);
+        tag.style.setProperty('--float-delay', `${delay}s`);
+        tag.style.setProperty('--float-amt',   `-${amt}px`);
+        tag.style.setProperty('--tilt-a',      `${ta}deg`);
+        tag.style.setProperty('--tilt-b',      `${tb}deg`);
+        container.appendChild(tag);
+      });
+    }
+
+    buildCloud('tech-tag-cloud', techSkills);
+    buildCloud('prof-tag-cloud', profSkills);
+  })();
+</script>
+
+</body>
+</html>
