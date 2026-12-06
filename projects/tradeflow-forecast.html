@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TradeFlow Forecast | Bhargav Sonawane</title>
+    <meta
+      name="description"
+      content="A cargo-volume analytics and monthly forecasting prototype, built with synthetic data during my Adani Ports internship and demonstrated to my mentor."
+    />
+    <meta name="theme-color" content="#F4EFE6" />
+    <link
+      rel="canonical"
+      href="https://bitsbybhargav.github.io/projects/tradeflow-forecast.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bhargav Sonawane" />
+    <meta property="og:title" content="TradeFlow Forecast | Bhargav Sonawane" />
+    <meta
+      property="og:description"
+      content="A cargo-volume analytics and monthly forecasting prototype, built with synthetic data during my Adani Ports internship and demonstrated to my mentor."
+    />
+    <meta
+      property="og:url"
+      content="https://bitsbybhargav.github.io/projects/tradeflow-forecast.html"
+    />
+    <meta
+      property="og:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bhargav Sonawane — Technology, with a business lens."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/source-serif-4.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "TradeFlow Forecast | Bhargav Sonawane",
+        "url": "https://bitsbybhargav.github.io/projects/tradeflow-forecast.html",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bhargav Sonawane",
+          "url": "https://bitsbybhargav.github.io/",
+          "sameAs": [
+            "https://github.com/BitsbyBhargav",
+            "https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+          ],
+          "description": "Computer Science undergraduate specialising in Big Data & Cloud Engineering at MIT ADT University, graduating in 2028."
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="../index.html#top"
+          ><span class="brand-mark" aria-hidden="true"></span
+          ><span
+            ><span class="brand-name">Bhargav Sonawane </span
+            ><span class="brand-note"
+              >Engineering &amp; independent work</span
+            ></span
+          ></a
+        >
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#services">Services</a
+          ><a href="../index.html#about">About</a
+          ><a class="nav-contact" href="../index.html#contact"
+            >Let’s talk <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <div class="frame">
+        <header class="case-hero" id="top">
+          <a class="breadcrumb" href="../index.html#work"
+            >← Back to selected work</a
+          >
+          <p class="eyebrow">Independent prototype · Internship period</p>
+          <h1>TradeFlow Forecast</h1>
+          <p class="case-intro">
+            Cargo patterns, made easier to explore. A cargo-volume analytics and
+            monthly forecasting prototype, built with synthetic data during my
+            Adani Ports internship and demonstrated to my mentor.
+          </p>
+          <dl class="case-meta">
+            <div>
+              <dt>My contribution</dt>
+              <dd>Independent developer</dd>
+            </div>
+            <div>
+              <dt>Context</dt>
+              <dd>June–July 2026 · Adani Ports internship period</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>3,291 synthetic cargo-category records</dd>
+            </div>
+          </dl>
+        </header>
+        <section class="case-layout">
+          <h2>The question</h2>
+          <div class="case-body">
+            <p>
+              How could monthly cargo trends and forecasts make planning
+              discussions more informed? I explored this through a controlled
+              dataset rather than confidential operating records.
+            </p>
+            <p>
+              The intended context is cargo and operations analysis. This was a
+              self-initiated prototype developed during my Adani Ports
+              internship, not an employer-deployed forecasting service.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>What I built</h2>
+          <div class="case-body">
+            <ol class="flow">
+              <li>
+                <strong>Generate</strong
+                ><small>Synthetic date × cargo-category records</small>
+              </li>
+              <li>
+                <strong>Prepare</strong
+                ><small
+                  >Python cleaning, exploration and monthly aggregation</small
+                >
+              </li>
+              <li>
+                <strong>Analyse</strong
+                ><small>SQL Server schema and T-SQL trend queries</small>
+              </li>
+              <li>
+                <strong>Forecast</strong
+                ><small>Prophet with yearly seasonality</small>
+              </li>
+              <li>
+                <strong>Evaluate</strong
+                ><small>24-month training / 12-month holdout</small>
+              </li>
+              <li>
+                <strong>Communicate</strong
+                ><small>Power BI dashboard and forecasting plots</small>
+              </li>
+            </ol>
+            <p>
+              I developed the data-generation, analysis and forecasting
+              workflow, with SQL scripts and BI artifacts to communicate the
+              results. AWS S3, Glue and Athena exploration is documented in the
+              repository; an integrated live cloud pipeline is not claimed.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Evidence</h2>
+          <div class="case-body">
+            <figure class="case-figure">
+              <img
+                src="../assets/images/tradeflow-dashboard.webp"
+                width="1283"
+                height="721"
+                loading="lazy"
+                decoding="async"
+                alt="TradeFlow Power BI dashboard showing synthetic monthly cargo volume and vessel arrivals"
+              />
+              <figcaption>
+                Power BI project screenshot. All cargo and vessel figures shown
+                are synthetic project data.
+              </figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img
+                src="../assets/images/tradeflow-forecast.webp"
+                width="1600"
+                height="601"
+                loading="lazy"
+                decoding="async"
+                alt="Prophet backtest plot showing the training series, holdout observations, predictions and forecast intervals"
+              />
+              <figcaption>
+                Original saved evaluation plot. The repository distinguishes
+                this from the full-history model’s in-sample fit.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Evaluation & limits</h2>
+          <div class="case-body">
+            <p>
+              The repository documents an independent rerun using a 24-month
+              training window and a 12-month chronological holdout on monthly
+              synthetic aggregates.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <caption class="sr-only">
+                  TradeFlow holdout evaluation reported in repository
+                  documentation
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Reported result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">MAPE</th>
+                    <td>3.92%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">MAE</th>
+                    <td>0.554 MMT</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RMSE</th>
+                    <td>0.676 MMT in rerun; 0.675 in saved output</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Forecast-interval coverage</th>
+                    <td>2 of 12 holdout months (16.7%)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scope-note">
+              <p>
+                The low interval coverage is a material limitation. Synthetic
+                seasonality is constructed by the generator; these results do
+                not establish real-world forecasting accuracy, berth efficiency,
+                crane optimisation or cost savings.
+              </p>
+            </div>
+            <p>
+              The prototype was demonstrated to my internship mentor. The
+              portfolio does not claim employer adoption or production
+              deployment.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Explore the work</h2>
+          <div class="case-body">
+            <p>
+              The public repository contains the source artifacts and further
+              project context. Evaluation figures above are reported repository
+              results, not a new portfolio benchmark run.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/BitsbyBhargav/TradeFlow-Forecast"
+              >View TradeFlow Forecast on GitHub ↗</a
+            >
+          </div>
+        </section>
+        <div class="case-cta">
+          <p>Have a related problem to explore?</p>
+          <a class="button" href="../index.html#contact"
+            >Start a conversation ↗</a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="contact dark" id="contact">
+      <div class="frame">
+        <div class="contact-top">
+          <div>
+            <p class="eyebrow">A good place to start</p>
+            <h2>Let’s build<br /><em>something useful.</em></h2>
+          </div>
+          <div>
+            <p class="contact-intro">
+              A project idea, a data challenge or a collaboration. Tell me what
+              you’re working on and we can work out a sensible next step.
+            </p>
+            <div class="contact-actions">
+              <a class="button accent" href="mailto:officialbhargav22@gmail.com"
+                >Discuss a project <span aria-hidden="true">↗</span></a
+              ><a
+                class="text-link"
+                href="https://wa.me/918128474553?text=Hi%20Bhargav%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20project%20or%20collaboration."
+                >WhatsApp <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="contact-direct">
+          <a href="mailto:officialbhargav22@gmail.com"
+            >officialbhargav22@gmail.com</a
+          ><a href="tel:+918128474553">+91 81284 74553</a
+          ><span class="contact-location"
+            >Pune, India · Working across time zones</span
+          >
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Bhargav Sonawane</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+              >LinkedIn ↗</a
+            ><a href="https://github.com/BitsbyBhargav">GitHub ↗</a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

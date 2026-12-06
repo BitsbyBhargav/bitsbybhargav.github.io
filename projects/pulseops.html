@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseOps | Bhargav Sonawane</title>
+    <meta
+      name="description"
+      content="A machine-failure classification study using the public AI4I synthetic benchmark, feature engineering and a Random Forest model."
+    />
+    <meta name="theme-color" content="#F4EFE6" />
+    <link
+      rel="canonical"
+      href="https://bitsbybhargav.github.io/projects/pulseops.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bhargav Sonawane" />
+    <meta property="og:title" content="PulseOps | Bhargav Sonawane" />
+    <meta
+      property="og:description"
+      content="A machine-failure classification study using the public AI4I synthetic benchmark, feature engineering and a Random Forest model."
+    />
+    <meta
+      property="og:url"
+      content="https://bitsbybhargav.github.io/projects/pulseops.html"
+    />
+    <meta
+      property="og:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bhargav Sonawane — Technology, with a business lens."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/source-serif-4.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "PulseOps | Bhargav Sonawane",
+        "url": "https://bitsbybhargav.github.io/projects/pulseops.html",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bhargav Sonawane",
+          "url": "https://bitsbybhargav.github.io/",
+          "sameAs": [
+            "https://github.com/BitsbyBhargav",
+            "https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+          ],
+          "description": "Computer Science undergraduate specialising in Big Data & Cloud Engineering at MIT ADT University, graduating in 2028."
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="../index.html#top"
+          ><span class="brand-mark" aria-hidden="true"></span
+          ><span
+            ><span class="brand-name">Bhargav Sonawane </span
+            ><span class="brand-note"
+              >Engineering &amp; independent work</span
+            ></span
+          ></a
+        >
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#services">Services</a
+          ><a href="../index.html#about">About</a
+          ><a class="nav-contact" href="../index.html#contact"
+            >Let’s talk <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <div class="frame">
+        <header class="case-hero" id="top">
+          <a class="breadcrumb" href="../index.html#work"
+            >← Back to selected work</a
+          >
+          <p class="eyebrow">Independent machine learning prototype</p>
+          <h1>PulseOps</h1>
+          <p class="case-intro">
+            Understanding equipment-risk signals. A machine-failure
+            classification study using the public AI4I synthetic benchmark,
+            feature engineering and a Random Forest model.
+          </p>
+          <dl class="case-meta">
+            <div>
+              <dt>My contribution</dt>
+              <dd>Independent developer</dd>
+            </div>
+            <div>
+              <dt>Context</dt>
+              <dd>June–July 2026 · Independent project</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>10,000 synthetic AI4I observations</dd>
+            </div>
+          </dl>
+        </header>
+        <section class="case-layout">
+          <h2>The question</h2>
+          <div class="case-body">
+            <p>
+              Can sensor observations help distinguish failure-labelled from
+              non-failure observations, and how should those results be
+              evaluated when failures are rare?
+            </p>
+            <p>
+              I used the public AI4I 2020 synthetic predictive-maintenance
+              benchmark: 10,000 observations, with a stratified
+              2,000-observation test set containing 68 failure cases.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>What I built</h2>
+          <div class="case-body">
+            <ol class="flow">
+              <li>
+                <strong>Inspect</strong
+                ><small>Explore public synthetic telemetry</small>
+              </li>
+              <li>
+                <strong>Engineer</strong
+                ><small>Temperature differences and stress flags</small>
+              </li>
+              <li>
+                <strong>Split</strong
+                ><small>Stratified 80 / 20 train–test split</small>
+              </li>
+              <li>
+                <strong>Classify</strong
+                ><small>Random Forest with balanced class weighting</small>
+              </li>
+              <li>
+                <strong>Evaluate</strong
+                ><small>Precision, recall, F1 and ROC-AUC</small>
+              </li>
+              <li>
+                <strong>Explore</strong
+                ><small>Exported scores, SQL analysis and Power BI</small>
+              </li>
+            </ol>
+            <p>
+              I worked independently on the analysis, feature engineering and
+              classifier workflow. The project includes SQL scripts and a Power
+              BI artifact. It was developed alongside the internship period, but
+              was not demonstrated to the mentor or deployed on employer
+              equipment.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Evidence</h2>
+          <div class="case-body">
+            <figure class="case-figure">
+              <img
+                src="../assets/images/pulseops-evaluation.webp"
+                width="750"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                alt="Original PulseOps saved-run confusion matrix: 1896 true negatives, 36 false positives, 12 false negatives and 56 true positives"
+              />
+              <figcaption>
+                Original saved-run confusion matrix, not the independent rerun.
+                Its counts should be interpreted with the comparison below.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Two runs, explained</h2>
+          <div class="case-body">
+            <p>
+              The repository records two evaluations that use different feature
+              inputs. The saved notebook uses the committed processed snapshot;
+              the independent rerun rebuilds features from raw data. Their
+              equivalence remains unresolved.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <caption class="sr-only">
+                  PulseOps evaluation differences
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Saved output</th>
+                    <th scope="col">Independent rerun</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">ROC-AUC</th>
+                    <td>0.980</td>
+                    <td>0.979</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Failure recall</th>
+                    <td>82.4%</td>
+                    <td>72.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Precision</th>
+                    <td>60.9%</td>
+                    <td>89.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">F1</th>
+                    <td>0.700</td>
+                    <td>0.797</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">False negatives</th>
+                    <td>12</td>
+                    <td>19</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scope-note">
+              <p>
+                This is retrospective benchmark classification. It does not
+                predict an exact failure date or establish a 24–48-hour warning
+                window. No measured downtime reduction is claimed.
+              </p>
+            </div>
+            <p>
+              A stricter future evaluation should fit feature thresholds only on
+              training data, reconcile the preprocessing pipelines and evaluate
+              simple baselines. Overall accuracy alone is insufficient:
+              predicting “no failure” for every test observation would already
+              score about 96.6%.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Explore the work</h2>
+          <div class="case-body">
+            <p>
+              The public repository contains the source artifacts and further
+              project context. Evaluation figures above are reported repository
+              results, not a new portfolio benchmark run.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/BitsbyBhargav/PulseOps"
+              >View PulseOps on GitHub ↗</a
+            >
+          </div>
+        </section>
+        <div class="case-cta">
+          <p>Have a related problem to explore?</p>
+          <a class="button" href="../index.html#contact"
+            >Start a conversation ↗</a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="contact dark" id="contact">
+      <div class="frame">
+        <div class="contact-top">
+          <div>
+            <p class="eyebrow">A good place to start</p>
+            <h2>Let’s build<br /><em>something useful.</em></h2>
+          </div>
+          <div>
+            <p class="contact-intro">
+              A project idea, a data challenge or a collaboration. Tell me what
+              you’re working on and we can work out a sensible next step.
+            </p>
+            <div class="contact-actions">
+              <a class="button accent" href="mailto:officialbhargav22@gmail.com"
+                >Discuss a project <span aria-hidden="true">↗</span></a
+              ><a
+                class="text-link"
+                href="https://wa.me/918128474553?text=Hi%20Bhargav%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20project%20or%20collaboration."
+                >WhatsApp <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="contact-direct">
+          <a href="mailto:officialbhargav22@gmail.com"
+            >officialbhargav22@gmail.com</a
+          ><a href="tel:+918128474553">+91 81284 74553</a
+          ><span class="contact-location"
+            >Pune, India · Working across time zones</span
+          >
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Bhargav Sonawane</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+              >LinkedIn ↗</a
+            ><a href="https://github.com/BitsbyBhargav">GitHub ↗</a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

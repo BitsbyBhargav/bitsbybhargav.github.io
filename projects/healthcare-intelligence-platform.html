@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Healthcare Intelligence Platform | Bhargav Sonawane</title>
+    <meta
+      name="description"
+      content="An academic exploration of healthcare data warehousing, ETL, dimensional modelling and readmission classification, with BI and Streamlit interfaces."
+    />
+    <meta name="theme-color" content="#F4EFE6" />
+    <link
+      rel="canonical"
+      href="https://bitsbybhargav.github.io/projects/healthcare-intelligence-platform.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bhargav Sonawane" />
+    <meta
+      property="og:title"
+      content="Healthcare Intelligence Platform | Bhargav Sonawane"
+    />
+    <meta
+      property="og:description"
+      content="An academic exploration of healthcare data warehousing, ETL, dimensional modelling and readmission classification, with BI and Streamlit interfaces."
+    />
+    <meta
+      property="og:url"
+      content="https://bitsbybhargav.github.io/projects/healthcare-intelligence-platform.html"
+    />
+    <meta
+      property="og:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bhargav Sonawane — Technology, with a business lens."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/source-serif-4.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Healthcare Intelligence Platform | Bhargav Sonawane",
+        "url": "https://bitsbybhargav.github.io/projects/healthcare-intelligence-platform.html",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bhargav Sonawane",
+          "url": "https://bitsbybhargav.github.io/",
+          "sameAs": [
+            "https://github.com/BitsbyBhargav",
+            "https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+          ],
+          "description": "Computer Science undergraduate specialising in Big Data & Cloud Engineering at MIT ADT University, graduating in 2028."
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="../index.html#top"
+          ><span class="brand-mark" aria-hidden="true"></span
+          ><span
+            ><span class="brand-name">Bhargav Sonawane </span
+            ><span class="brand-note"
+              >Engineering &amp; independent work</span
+            ></span
+          ></a
+        >
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#services">Services</a
+          ><a href="../index.html#about">About</a
+          ><a class="nav-contact" href="../index.html#contact"
+            >Let’s talk <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <div class="frame">
+        <header class="case-hero" id="top">
+          <a class="breadcrumb" href="../index.html#work"
+            >← Back to selected work</a
+          >
+          <p class="eyebrow">Individual academic project</p>
+          <h1>Healthcare Intelligence Platform</h1>
+          <p class="case-intro">
+            From raw records to analytical structure. An academic exploration of
+            healthcare data warehousing, ETL, dimensional modelling and
+            readmission classification, with BI and Streamlit interfaces.
+          </p>
+          <dl class="case-meta">
+            <div>
+              <dt>My contribution</dt>
+              <dd>Individual academic developer</dd>
+            </div>
+            <div>
+              <dt>Context</dt>
+              <dd>Multiple academic jury submissions</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>UCI Diabetes 130-US Hospitals dataset</dd>
+            </div>
+          </dl>
+        </header>
+        <section class="case-layout">
+          <h2>The question</h2>
+          <div class="case-body">
+            <p>
+              How can a large healthcare dataset be structured for analysis, and
+              what can an academic readmission-classification experiment reveal
+              about the evaluation process?
+            </p>
+            <p>
+              This was my individual academic project across multiple jury
+              submissions. The source is the UCI Diabetes 130-US Hospitals
+              dataset, containing approximately 101,766 encounter records.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Verified implementation</h2>
+          <div class="case-body">
+            <ol class="flow">
+              <li>
+                <strong>Extract</strong
+                ><small>UCI dataset and local CSV inputs</small>
+              </li>
+              <li>
+                <strong>Transform</strong
+                ><small>Missing values and dimensional tables</small>
+              </li>
+              <li>
+                <strong>Warehouse</strong
+                ><small>SQLite fact and dimension tables</small>
+              </li>
+              <li>
+                <strong>Analyse</strong
+                ><small>SQL OLAP queries and BI reports</small>
+              </li>
+              <li>
+                <strong>Train</strong
+                ><small>Random Forest with training-only SMOTE</small>
+              </li>
+              <li>
+                <strong>Evaluate</strong
+                ><small
+                  >Validation-selected threshold and test evaluation</small
+                >
+              </li>
+            </ol>
+            <p>
+              The current repository contains ETL and dimensional-modelling
+              scripts, warehouse files, Random Forest training and evaluation
+              files, Power BI and Tableau artifacts, and Streamlit interfaces.
+            </p>
+            <p>
+              The training script separates training, validation and test data,
+              fits preprocessing and SMOTE on training data, and selects a
+              decision threshold using validation data. This description
+              reflects code inspection; the training was not rerun for the
+              portfolio.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Evidence</h2>
+          <div class="case-body">
+            <figure class="case-figure">
+              <img
+                src="../assets/images/healthcare-bi.webp"
+                width="1433"
+                height="795"
+                loading="lazy"
+                decoding="async"
+                alt="Academic healthcare Power BI dashboard showing admissions, length of stay and readmission summaries"
+              />
+              <figcaption>
+                Existing Power BI academic dashboard. Descriptive values belong
+                to this dataset and are not a claim of clinical effectiveness.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Scope & interpretation</h2>
+          <div class="case-body">
+            <h3>Academic work and repository evidence</h3>
+            <p>
+              My broader academic submissions also included classification
+              comparisons, association rule mining, Apriori and FP-Growth. Those
+              are author-reported academic activities; the separate supporting
+              files are not all available in the current repository.
+            </p>
+            <h3>The Streamlit demonstration</h3>
+            <p>
+              The current readmission interface calculates a manually defined
+              score from entered values. It does not load the trained Random
+              Forest model. It should be understood as a demonstration interface
+              rather than verified trained-model inference.
+            </p>
+            <div class="scope-note">
+              <p>
+                This is an academic analytical project. No clinical
+                effectiveness, medical accuracy or suitability for patient-care
+                decisions is claimed.
+              </p>
+            </div>
+            <p>
+              Documentation and reproducibility need further work. Additional
+              review should cover patient-level separation, identifier handling,
+              feature availability and alignment between training and the
+              interface before making stronger modelling claims.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Explore the work</h2>
+          <div class="case-body">
+            <p>
+              The public repository contains the source artifacts and further
+              project context. Evaluation figures above are reported repository
+              results, not a new portfolio benchmark run.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/BitsbyBhargav/Healthcare-Intelligence-Platform"
+              >View Healthcare Intelligence Platform on GitHub ↗</a
+            >
+          </div>
+        </section>
+        <div class="case-cta">
+          <p>Have a related problem to explore?</p>
+          <a class="button" href="../index.html#contact"
+            >Start a conversation ↗</a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="contact dark" id="contact">
+      <div class="frame">
+        <div class="contact-top">
+          <div>
+            <p class="eyebrow">A good place to start</p>
+            <h2>Let’s build<br /><em>something useful.</em></h2>
+          </div>
+          <div>
+            <p class="contact-intro">
+              A project idea, a data challenge or a collaboration. Tell me what
+              you’re working on and we can work out a sensible next step.
+            </p>
+            <div class="contact-actions">
+              <a class="button accent" href="mailto:officialbhargav22@gmail.com"
+                >Discuss a project <span aria-hidden="true">↗</span></a
+              ><a
+                class="text-link"
+                href="https://wa.me/918128474553?text=Hi%20Bhargav%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20project%20or%20collaboration."
+                >WhatsApp <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="contact-direct">
+          <a href="mailto:officialbhargav22@gmail.com"
+            >officialbhargav22@gmail.com</a
+          ><a href="tel:+918128474553">+91 81284 74553</a
+          ><span class="contact-location"
+            >Pune, India · Working across time zones</span
+          >
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Bhargav Sonawane</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+              >LinkedIn ↗</a
+            ><a href="https://github.com/BitsbyBhargav">GitHub ↗</a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
