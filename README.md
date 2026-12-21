@@ -12,12 +12,12 @@ From this directory:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open the loopback host on port 8765. All six pages can be served directly, including with JavaScript disabled.
+Open the loopback host on port 8765. All pages can be served directly, including with JavaScript disabled.
 
 ## Structure
 
-- `index.html`: introduction, experience, flagship, four supporting projects, services, process, capabilities, education, leadership and contact.
-- `projects/`: five complete project case studies.
+- `index.html`: introduction, experience, flagship, five supporting projects, services, process, capabilities, education, leadership and contact.
+- `projects/`: six project case studies.
 - `assets/css/styles.css`: shared design tokens, layouts, responsive and print styles.
 - `assets/js/main.js`: user-initiated video loading only. Navigation and content do not depend on scripts.
 - `assets/fonts/`: locally served Latin-subset fonts and their SIL Open Font Licenses.
@@ -27,7 +27,7 @@ Open the loopback host on port 8765. All six pages can be served directly, inclu
 
 ## Editing
 
-Edit the static HTML directly. Shared navigation, head metadata and footer markup are intentionally small and repeated in the six pages; update all six when changing those components. Reuse the CSS tokens and component classes. Add a case study only when its evidence and content are ready, then update the homepage and sitemap together. Set descriptive image alt text, real image dimensions and appropriate lazy loading.
+Edit the static HTML directly. Shared navigation, head metadata and footer markup are intentionally small and repeated across the site; update all pages when changing those components. Reuse the CSS tokens and component classes. Add a case study only when its evidence and content are ready, then update the homepage and sitemap together. Set descriptive image alt text, real image dimensions and appropriate lazy loading.
 
 The confirmed profile information was supplied for Phase 2 on 6 December 2026. Leadership tenures are completed. Resume downloads and a professional photograph are deferred; there are no placeholder download links.
 
@@ -49,6 +49,8 @@ AuditLens media comes from the user-supplied `AuditLens_LinkedIn_26s.mp4`. The w
 The video has no `src` in HTML. A Play gesture assigns its source and starts playback. Without JavaScript, a direct video link and a written walkthrough remain available. A text walkthrough accompanies the visually self-contained recording; narration is not required to understand it.
 
 The social card is an original typographic asset, not project evidence. Font binaries originate from Google Fonts; adjacent OFL files retain attribution and license terms.
+
+`flowline-screens.webp` combines the Today, Focus and Progress reference images from Flowline’s Flutter UI tests. The screens show test data from the private project.
 
 ## Content boundaries
 

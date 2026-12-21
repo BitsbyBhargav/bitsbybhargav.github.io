@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flowline | Bhargav Sonawane</title>
+    <meta
+      name="description"
+      content="An independent, local-first Android app built with Flutter for daily tasks, focus sessions, reflection and personal progress."
+    />
+    <meta name="theme-color" content="#F4EFE6" />
+    <link
+      rel="canonical"
+      href="https://bitsbybhargav.github.io/projects/flowline.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bhargav Sonawane" />
+    <meta property="og:title" content="Flowline | Bhargav Sonawane" />
+    <meta
+      property="og:description"
+      content="An independent, local-first Android app built with Flutter for daily tasks, focus sessions, reflection and personal progress."
+    />
+    <meta
+      property="og:url"
+      content="https://bitsbybhargav.github.io/projects/flowline.html"
+    />
+    <meta
+      property="og:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bhargav Sonawane — Technology, with a business lens."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://bitsbybhargav.github.io/assets/images/social-card.jpg"
+    />
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../assets/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/source-serif-4.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Flowline | Bhargav Sonawane",
+        "url": "https://bitsbybhargav.github.io/projects/flowline.html",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bhargav Sonawane",
+          "url": "https://bitsbybhargav.github.io/",
+          "sameAs": [
+            "https://github.com/BitsbyBhargav",
+            "https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+          ],
+          "description": "Computer Science undergraduate specialising in Big Data & Cloud Engineering at MIT ADT University, graduating in 2028."
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="../index.html#top"
+          ><span class="brand-mark" aria-hidden="true"></span
+          ><span
+            ><span class="brand-name">Bhargav Sonawane </span
+            ><span class="brand-note"
+              >Engineering &amp; independent work</span
+            ></span
+          ></a
+        >
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#services">Services</a
+          ><a href="../index.html#about">About</a
+          ><a class="nav-contact" href="../index.html#contact"
+            >Let’s talk <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <div class="frame">
+        <header class="case-hero" id="top">
+          <a class="breadcrumb" href="../index.html#work"
+            >← Back to selected work</a
+          >
+          <p class="eyebrow">Personal project · Mobile development</p>
+          <h1>Flowline</h1>
+          <p class="case-intro">
+            A local-first Android app I built to make daily planning, focused
+            work and reflection easier to keep up with. Flowline connects what
+            I plan, what I spend time on and what I learn from it.
+          </p>
+          <dl class="case-meta">
+            <div>
+              <dt>My contribution</dt>
+              <dd>Product design and Android development</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Private Android build · In development</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Flutter, Dart, Riverpod, SQLite, Kotlin and Supabase</dd>
+            </div>
+          </dl>
+        </header>
+        <section class="case-layout">
+          <h2>The question</h2>
+          <div class="case-body">
+            <p>
+              Could one app help me plan the day, stay with a task and look
+              back on where my time went? My analytics projects start with a
+              dataset. Flowline started with the daily experience of recording
+              activity and turning those records into progress views.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>What I built</h2>
+          <div class="case-body">
+            <ol class="flow">
+              <li>
+                <strong>Plan</strong>
+                <small>Capture tasks, mark them complete or reopen them</small>
+              </li>
+              <li>
+                <strong>Focus</strong>
+                <small>Link a timer to a task and pause or resume the session</small>
+              </li>
+              <li>
+                <strong>Review</strong>
+                <small>Write daily reflections and revisit activity over time</small>
+              </li>
+            </ol>
+            <p>
+              SQLite saves activity on the device. I used Riverpod to manage
+              Flutter state and Android’s elapsed-time clock to keep focus
+              sessions on track when the app goes into the background.
+              Supabase sync is optional, and Flowline can export portable
+              backups.
+            </p>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Inside the app</h2>
+          <div class="case-body">
+            <figure class="case-figure">
+              <img
+                src="../assets/images/flowline-screens.webp"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="Flowline UI test captures showing tasks for today, a running focus timer and progress by life area"
+              />
+              <figcaption>
+                Today, Focus and Progress screens captured from Flutter UI
+                tests with sample activity.
+                <a class="text-link" href="../assets/images/flowline-screens.webp"
+                  >View full-size screens ↗</a
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="case-layout">
+          <h2>Build and verification</h2>
+          <div class="case-body">
+            <p>
+              The November 2026 private Android build passed 234 Flutter tests
+              and 12 JVM tests. The signed build also updated in place from the
+              previous version on an Android emulator. The project is still
+              in private testing, with on-device cloud sign-in and wider phone
+              testing pending.
+            </p>
+          </div>
+        </section>
+        <div class="case-cta">
+          <p>Have a related problem to explore?</p>
+          <a class="button" href="../index.html#contact"
+            >Start a conversation ↗</a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="contact dark" id="contact">
+      <div class="frame">
+        <div class="contact-top">
+          <div>
+            <p class="eyebrow">A good place to start</p>
+            <h2>Let’s build<br /><em>something useful.</em></h2>
+          </div>
+          <div>
+            <p class="contact-intro">
+              A project idea, a data challenge or a collaboration. Tell me what
+              you’re working on and we can work out a sensible next step.
+            </p>
+            <div class="contact-actions">
+              <a class="button accent" href="mailto:sonawane.bhargav.22@gmail.com"
+                >Discuss a project <span aria-hidden="true">↗</span></a
+              ><a
+                class="text-link"
+                href="https://wa.me/918128474553?text=Hi%20Bhargav%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20project%20or%20collaboration."
+                >WhatsApp <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="contact-direct">
+          <a href="mailto:sonawane.bhargav.22@gmail.com"
+            >sonawane.bhargav.22@gmail.com</a
+          ><a href="tel:+918128474553">+91 81284 74553</a
+          ><span class="contact-location"
+            >Pune, India · Working across time zones</span
+          >
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Bhargav Sonawane</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/bhargav-sonawane-b50605327/"
+              >LinkedIn ↗</a
+            ><a href="https://github.com/BitsbyBhargav">GitHub ↗</a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
